@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Potnuru Samita | Portfolio</title>
+<meta name="description" content="Portfolio of Potnuru Samita — ECE engineer specializing in VLSI, FPGA, AI/ML, and Embedded Systems." />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #fafafa; --fg: #141414; --card: #fff; --card-fg: #141414;
+  --primary: #141414; --primary-fg: #fafafa;
+  --secondary: #ededed; --secondary-fg: #262626;
+  --muted: #e5e5e5; --muted-fg: #737373;
+  --accent: #e0e0e0; --accent-fg: #141414;
+  --border: #d9d9d9; --ring: #141414;
+  --glow: 0 0% 8%; --glass: 0 0% 8%; --shimmer-c: #999;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --bg: #080808; --fg: #ededed; --card: #121212; --card-fg: #ededed;
+  --primary: #fff; --primary-fg: #080808;
+  --secondary: #1f1f1f; --secondary-fg: #e5e5e5;
+  --muted: #262626; --muted-fg: #8c8c8c;
+  --accent: #2e2e2e; --accent-fg: #ededed;
+  --border: #292929; --ring: #fff;
+  --glow: 0 0% 100%; --glass: 0 0% 100%; --shimmer-c: #666;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'Space Grotesk', sans-serif; background: var(--bg); color: var(--fg); line-height: 1.6; }
+a { color: inherit; text-decoration: none; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 1rem; }
+
+/* ── Grain Overlay ── */
+.grain { position: fixed; inset: 0; pointer-events: none; z-index: 999; opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  animation: grain 8s steps(10) infinite;
+}
+@keyframes grain {
+  0%,100%{transform:translate(0,0)} 10%{transform:translate(-5%,-10%)} 50%{transform:translate(12%,9%)} 90%{transform:translate(-1%,7%)}
+}
+
+/* ── Hero ── */
+@keyframes gradient-shift { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+@keyframes float { 0%,100%{transform:translateY(0) rotate(0)} 33%{transform:translateY(-20px) rotate(2deg)} 66%{transform:translateY(10px) rotate(-1deg)} }
+@keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+@keyframes pulse-ring { 0%{transform:scale(.8);opacity:.6} 50%{transform:scale(1.1);opacity:.2} 100%{transform:scale(.8);opacity:.6} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+.hero {
+  position: relative; padding: 6rem 0; overflow: hidden; text-align: center;
+  background: linear-gradient(270deg, var(--bg), var(--muted), var(--bg), var(--accent));
+  background-size: 400% 400%; animation: gradient-shift 12s ease infinite;
+}
+.hero .spotlight { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 50% 40%, hsl(var(--glow) / .06), transparent); pointer-events: none; }
+.hero .fade-bottom { position: absolute; bottom: 0; left: 0; right: 0; height: 80px; background: linear-gradient(to top, var(--bg), transparent); pointer-events: none; }
+.hero .badge { display: inline-block; font-size: .75rem; font-family: 'JetBrains Mono', monospace; letter-spacing: .15em; text-transform: uppercase;
+  color: var(--muted-fg); padding: .4rem 1rem; border-radius: 999px; border: 1px solid var(--border); background: hsl(var(--glass) / .04); margin-bottom: 1.5rem; animation: fadeUp .8s ease both; }
+.hero h1 { font-size: clamp(2.5rem, 8vw, 5rem); font-weight: 700; letter-spacing: -.02em; margin-bottom: .5rem;
+  background: linear-gradient(90deg, var(--fg), var(--shimmer-c), var(--fg), var(--shimmer-c)); background-size: 200% 100%;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: shimmer 4s linear infinite, fadeUp .8s ease .1s both; }
+.hero .divider { width: 4rem; height: 2px; background: hsl(var(--glow) / .2); margin: .5rem auto 1rem; animation: fadeUp .8s ease .2s both; }
+.hero .subtitle { font-family: 'JetBrains Mono', monospace; font-size: clamp(.8rem, 2vw, 1.1rem); color: var(--muted-fg); min-height: 1.8rem; margin-bottom: 2rem; animation: fadeUp .8s ease .3s both; }
+.hero .subtitle .cursor { animation: blink .8s step-end infinite; margin-left: 2px; color: var(--fg); }
+.contact-row { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; animation: fadeUp .8s ease .5s both; }
+.contact-pill { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem 1rem; border-radius: 999px; font-size: .8rem;
+  border: 1px solid var(--border); background: hsl(var(--glass) / .04); transition: all .3s; }
+.contact-pill:hover { background: var(--primary); color: var(--primary-fg); transform: translateY(-2px); box-shadow: 0 4px 20px hsl(var(--glow) / .15); }
+
+/* Floating shapes */
+.float-shape { position: absolute; border: 1px solid hsl(var(--glass) / .08); border-radius: 50%; animation: float 8s ease-in-out infinite; pointer-events: none; }
+.dot-pulse { position: absolute; border-radius: 50%; background: hsl(var(--glow) / .1); animation: pulse-ring 4s ease infinite; pointer-events: none; }
+
+/* ── Navbar ── */
+.nav { position: sticky; top: 0; z-index: 50; background: hsl(0 0% 50% / .08); backdrop-filter: blur(24px); border-bottom: 1px solid hsl(var(--glass) / .08);
+  box-shadow: 0 1px 20px hsl(var(--glow) / .03); }
+.nav-inner { display: flex; align-items: center; gap: .5rem; padding: .6rem 0; overflow-x: auto; }
+.nav-inner::-webkit-scrollbar { display: none; }
+.nav-link { padding: .4rem .8rem; border-radius: 999px; font-size: .8rem; font-weight: 500; white-space: nowrap; color: var(--muted-fg); transition: all .3s; position: relative; }
+.nav-link:hover, .nav-link.active { background: var(--primary); color: var(--primary-fg); }
+.theme-btn { width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid var(--border); background: var(--secondary); display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; cursor: pointer; transition: all .3s; flex-shrink: 0; margin-left: auto; }
+.theme-btn:hover { background: var(--accent); }
+
+/* ── Sections ── */
+.section { scroll-margin-top: 5rem; margin-bottom: 3rem; }
+.section-header { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.5rem; }
+.section-icon { width: 2.5rem; height: 2.5rem; display: flex; align-items: center; justify-content: center; border-radius: .5rem; background: var(--secondary); font-size: 1.1rem; }
+.section-header h2 { font-size: clamp(1.3rem, 3vw, 1.8rem); font-weight: 700;
+  background: linear-gradient(135deg, var(--fg), var(--muted-fg), var(--fg)); background-size: 200% 200%;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: gradient-shift 6s ease infinite; }
+.section-header .line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--border), transparent); }
+
+/* ── Cards ── */
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem; transition: all .5s; position: relative; overflow: hidden; }
+.card::before { content: ''; position: absolute; inset: 0; border-radius: inherit; opacity: 0; transition: opacity .5s;
+  background: radial-gradient(600px circle at var(--mx,50%) var(--my,50%), hsl(var(--glow) / .06), transparent 40%); pointer-events: none; }
+.card:hover::before { opacity: 1; }
+.card:hover { border-color: hsl(var(--glow) / .4); box-shadow: 0 0 20px hsl(var(--glow) / .08), 0 0 60px hsl(var(--glow) / .04); transform: translateY(-2px); }
+.card > * { position: relative; z-index: 1; }
+
+/* ── Pills ── */
+.pill { display: inline-block; padding: .3rem .7rem; font-size: .75rem; font-weight: 500; border-radius: 999px; border: 1px solid var(--border); background: var(--secondary); color: var(--secondary-fg); transition: all .3s; }
+.pill:hover { background: var(--primary); color: var(--primary-fg); transform: translateY(-1px) scale(1.05); box-shadow: 0 0 15px hsl(var(--glow) / .2); }
+.pill-mono { font-family: 'JetBrains Mono', monospace; background: var(--secondary); color: var(--muted-fg); border: none; }
+
+/* ── Table ── */
+table { width: 100%; border-collapse: collapse; min-width: 500px; }
+thead tr { background: var(--secondary); }
+th, td { padding: .75rem 1rem; text-align: left; font-size: .85rem; }
+th { font-weight: 600; }
+td { color: var(--muted-fg); border-top: 1px solid var(--border); }
+tr:hover td { background: hsl(var(--glow) / .02); }
+.center { text-align: center; }
+td.bold { color: var(--fg); font-weight: 600; }
+
+/* ── Timeline ── */
+.timeline-item { position: relative; padding-left: 2rem; border-left: 2px solid var(--border); padding-bottom: 2rem; }
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-item::before { content: ''; position: absolute; left: -6px; top: .6rem; width: 10px; height: 10px; border-radius: 50%; background: var(--fg); box-shadow: 0 0 10px hsl(var(--glow) / .4); }
+
+/* ── Grid ── */
+.grid-2 { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+@media(min-width:768px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+.flex-wrap { display: flex; flex-wrap: wrap; gap: .4rem; }
+.flex-wrap.gap-sm { gap: .35rem; }
+
+/* ── Footer ── */
+footer { border-top: 1px solid var(--border); padding: 3rem 0; text-align: center; }
+footer p { color: var(--muted-fg); font-size: .9rem; max-width: 500px; margin: 0 auto 1rem; }
+footer .mono { font-family: 'JetBrains Mono', monospace; font-size: .75rem; opacity: .6; }
+footer .foot-div { width: 3rem; height: 1px; background: hsl(var(--glow) / .2); margin: 1rem auto; }
+
+/* ── Form ── */
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; font-size: .85rem; font-weight: 500; margin-bottom: .3rem; }
+.form-group input, .form-group textarea { width: 100%; padding: .75rem 1rem; border-radius: var(--radius); background: var(--secondary); border: 1px solid var(--border);
+  color: var(--fg); font-family: inherit; font-size: .9rem; transition: all .3s; outline: none; resize: none; }
+.form-group input:focus, .form-group textarea:focus { border-color: var(--ring); box-shadow: 0 0 0 2px hsl(var(--glow) / .1); }
+.form-group input::placeholder, .form-group textarea::placeholder { color: var(--muted-fg); }
+.btn-primary { padding: .75rem 1.5rem; border-radius: var(--radius); background: var(--primary); color: var(--primary-fg); font-weight: 600; font-size: .9rem;
+  border: none; cursor: pointer; transition: all .3s; display: inline-flex; align-items: center; gap: .5rem; font-family: inherit; }
+.btn-primary:hover { opacity: .9; transform: translateY(-1px); }
+
+/* ── Scroll to top ── */
+.scroll-top { position: fixed; bottom: 1.5rem; right: 1.5rem; width: 3rem; height: 3rem; border-radius: 50%; background: var(--primary); color: var(--primary-fg);
+  display: none; align-items: center; justify-content: center; font-size: 1.2rem; border: none; cursor: pointer; z-index: 50; box-shadow: 0 4px 20px hsl(var(--glow) / .15); transition: transform .3s; }
+.scroll-top:hover { transform: scale(1.1); }
+.scroll-top.show { display: flex; }
+
+/* ── Scroll Reveal ── */
+.reveal { opacity: 0; transform: translateY(30px); transition: all .7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── Achievement row ── */
+.ach-row { display: flex; align-items: center; gap: 1rem; }
+.ach-icon { font-size: 1.5rem; }
+.ach-text { font-weight: 500; font-size: .9rem; }
+
+/* ── Mobile ── */
+@media(max-width:640px) {
+  .hero { padding: 4rem 0; }
+  .contact-pill span.hide-mobile { display: none; }
+  .table-wrap { overflow-x: auto; }
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<!-- ═══════ HERO ═══════ -->
+<header class="hero" id="top">
+  <div class="spotlight"></div>
+  <div class="float-shape" style="width:280px;height:280px;top:20px;left:-140px;opacity:.2;animation-delay:0s"></div>
+  <div class="float-shape" style="width:180px;height:180px;top:33%;right:10px;opacity:.15;animation-delay:2s;animation-duration:10s"></div>
+  <div class="float-shape" style="width:120px;height:120px;bottom:20px;left:25%;opacity:.15;animation-delay:4s;animation-duration:12s"></div>
+  <div class="dot-pulse" style="width:8px;height:8px;top:25%;left:33%"></div>
+  <div class="dot-pulse" style="width:6px;height:6px;top:66%;right:25%;animation-delay:1s"></div>
+  <div class="container" id="hero-content">
+    <h1>Potnuru Samita</h1>
+    <div class="divider"></div>
+    <p class="subtitle"><span id="typewriter"></span><span class="cursor">|</span></p>
+    <div class="contact-row">
+      <a href="tel:+917799440419" class="contact-pill">📞 <span>+91 7799440419</span></a>
+      <a href="mailto:potnurusamita@gmail.com" class="contact-pill">📧 <span class="hide-mobile">potnurusamita@gmail.com</span><span class="show-mobile" style="display:none">Email</span></a>
+      <a href="https://www.linkedin.com/in/samita-potnuru-073802259/" target="_blank" class="contact-pill">🔗 LinkedIn</a>
+      <a href="https://github.com/samitaraju" target="_blank" class="contact-pill">💻 GitHub</a>
+    </div>
+  </div>
+  <div class="fade-bottom"></div>
+</header>
+
+<!-- ═══════ NAV ═══════ -->
+<nav class="nav" id="navbar">
+  <div class="container" style="display:flex;align-items:center;">
+    <div class="nav-inner">
+      <a href="#objective" class="nav-link">👤 Objective</a>
+      <a href="#education" class="nav-link">🎓 Education</a>
+      <a href="#internships" class="nav-link">💼 Internships</a>
+      <a href="#projects" class="nav-link">🚀 Projects</a>
+      <a href="#skills" class="nav-link">⚡ Skills</a>
+      <a href="#achievements" class="nav-link">🏆 Achievements</a>
+      <a href="#leadership" class="nav-link">👥 Leadership</a>
+      <a href="#volunteering" class="nav-link">🤝 Volunteering</a>
+      <a href="#contact" class="nav-link">💬 Contact</a>
+    </div>
+    <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">🌙</button>
+  </div>
+</nav>
+
+<!-- ═══════ MAIN ═══════ -->
+<main class="container" style="padding-top:2.5rem;padding-bottom:2rem;">
+
+  <!-- Objective -->
+  <section class="section reveal" id="objective">
+    <div class="section-header"><div class="section-icon">👤</div><h2>Professional Summary</h2><div class="line"></div></div>
+    <div class="card">
+      <p style="color:var(--muted-fg);font-size:.9rem;line-height:1.7;">
+        Electronics and Communication Engineer passionate about <strong style="color:var(--fg)">VLSI</strong>,
+        <strong style="color:var(--fg)">FPGA design</strong>, and <strong style="color:var(--fg)">AI/ML technology</strong>.
+        Bridging hardware engineering with intelligent software — experienced in edge computing, signal processing,
+        and machine learning model deployment on embedded platforms. Proven research capability through IIT fellowships
+        and cross-domain project execution.
+      </p>
+      <div class="flex-wrap" style="margin-top:1rem;">
+        <span class="pill">Problem Solving</span><span class="pill">Research</span><span class="pill">Team Collaboration</span>
+        <span class="pill">Technical Communication</span><span class="pill">Adaptability</span><span class="pill">Critical Thinking</span><span class="pill">Leadership</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section class="section reveal" id="education">
+    <div class="section-header"><div class="section-icon">🎓</div><h2>Education</h2><div class="line"></div></div>
+    <div class="card" style="padding:0;">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Qualification</th><th>Institution</th><th class="center">Year</th><th class="center">CGPA</th></tr></thead>
+          <tbody>
+            <tr><td class="bold">B.Tech in ECE (AI/ML)</td><td>GITAM University</td><td class="center">2026</td><td class="center bold">8.0 / 10</td></tr>
+            <tr><td class="bold">MPC</td><td>Sri Chaitanya College</td><td class="center">2022</td><td class="center bold">8.7 / 10</td></tr>
+            <tr><td class="bold">SSC</td><td>Amar School</td><td class="center">2020</td><td class="center bold">9.0 / 10</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Internships -->
+  <section class="section reveal" id="internships">
+    <div class="section-header"><div class="section-icon">💼</div><h2>Internships</h2><div class="line"></div></div>
+    <div class="timeline-item">
+      <div class="card">
+        <h3 style="font-size:.95rem;font-weight:600;margin-bottom:.3rem;">Summer Fellowship Programme 2025 — IIT Madras <a href="https://github.com/SamitaPotnuru/iitminternship" target="_blank">🔗</a></h3>
+        <p style="font-size:.85rem;color:var(--muted-fg);margin-bottom:.7rem;">Built a Power Log, Peak Detection, and Histogram Accumulator IP in Vitis Software</p>
+        <div class="flex-wrap"><span class="pill pill-mono">May 2025 – July 2025</span><span class="pill">FPGA</span><span class="pill">Vitis HLS</span><span class="pill">Xilinx</span><span class="pill">RTL Design</span><span class="pill">Digital Signal Processing</span><span class="pill">C++</span></div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="card">
+        <h3 style="font-size:.95rem;font-weight:600;margin-bottom:.3rem;">Centre for Autonomous Systems (CAS) 2024 — GITAM University <a href="https://github.com/SamitaPotnuru/iithinternship" target="_blank">🔗</a></h3>
+        <p style="font-size:.85rem;color:var(--muted-fg);margin-bottom:.7rem;">Built a GPS Guided Ground Vehicle with autonomous navigation capabilities</p>
+        <div class="flex-wrap"><span class="pill pill-mono">October 2024</span><span class="pill">Robotics</span><span class="pill">GPS</span><span class="pill">Embedded C</span><span class="pill">Arduino</span><span class="pill">Sensor Fusion</span><span class="pill">Navigation</span></div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="card">
+        <h3 style="font-size:.95rem;font-weight:600;margin-bottom:.3rem;">Bharat Sanchar Nigam Limited (BSNL) 2024 — Visakhapatnam <a href="https://github.com/SamitaPotnuru/gpsinternship" target="_blank">🔗</a></h3>
+        <p style="font-size:.85rem;color:var(--muted-fg);margin-bottom:.7rem;">Explored Network Infrastructure, Optical Communication and Telecom Configuration</p>
+        <div class="flex-wrap"><span class="pill pill-mono">Sep 2024 – Oct 2024</span><span class="pill">Telecom</span><span class="pill">Networking</span><span class="pill">Optical Fiber</span><span class="pill">TCP/IP</span><span class="pill">Infrastructure</span></div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="card">
+        <h3 style="font-size:.95rem;font-weight:600;margin-bottom:.3rem;">SURE 2024 — IIT Hyderabad <a href="https://github.com/SamitaPotnuru/iithinternship" target="_blank">🔗</a></h3>
+        <p style="font-size:.85rem;color:var(--muted-fg);margin-bottom:.7rem;">Implemented a Machine Learning Model of BCZT Ceramics using Python</p>
+        <div class="flex-wrap"><span class="pill pill-mono">May 2024 – July 2024</span><span class="pill">Machine Learning</span><span class="pill">Python</span><span class="pill">Research</span><span class="pill">scikit-learn</span><span class="pill">Data Analysis</span><span class="pill">NumPy</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="section reveal" id="projects">
+    <div class="section-header"><div class="section-icon">🚀</div><h2>Projects</h2><div class="line"></div></div>
+    <div class="grid-2">
+      <div class="card">
+        <div style="display:flex;align-items:flex-start;gap:.7rem;margin-bottom:.5rem;">
+          <span style="font-size:1.5rem;">⚡</span>
+          <h3 style="font-size:.9rem;font-weight:600;">Real-Time Human Motion Classification Using On-Device ML on ESP32 <a href="https://github.com/SamitaPotnuru/HumanMotion" target="_blank">🔗</a></h3>
+        </div>
+        <p style="font-size:.82rem;color:var(--muted-fg);margin-bottom:.7rem;">ML Model to detect and classify IMU Sensor Data in real-time on edge devices</p>
+        <div class="flex-wrap gap-sm"><span class="pill">ESP32</span><span class="pill">Arduino</span><span class="pill">C++</span><span class="pill">Python</span><span class="pill">TensorFlow Lite</span><span class="pill">IMU Sensors</span><span class="pill">Edge AI</span><span class="pill">Embedded ML</span></div>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:flex-start;gap:.7rem;margin-bottom:.5rem;">
+          <span style="font-size:1.5rem;">🌉</span>
+          <h3 style="font-size:.9rem;font-weight:600;">Advanced Techniques for Sustainable Bridge Construction & Risk Mitigation <a href="https://github.com/YourGitHubUsername/SmartBridge" target="_blank">🔗</a></h3>
+        </div>
+        <p style="font-size:.82rem;color:var(--muted-fg);margin-bottom:.7rem;">Built a Smart Bridge with real-time structural health monitoring</p>
+        <div class="flex-wrap gap-sm"><span class="pill">Arduino</span><span class="pill">C++</span><span class="pill">Strain Gauges</span><span class="pill">IoT</span><span class="pill">Embedded Systems</span><span class="pill">Wireless Communication</span></div>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:flex-start;gap:.7rem;margin-bottom:.5rem;">
+          <span style="font-size:1.5rem;">🧠</span>
+          <h3 style="font-size:.9rem;font-weight:600;">AI-Based Recommendation Engine for Marketing <a href="https://github.com/YourGitHubUsername/Recommendation-Engine" target="_blank">🔗</a></h3>
+        </div>
+        <p style="font-size:.82rem;color:var(--muted-fg);margin-bottom:.7rem;">Historical Structure Image Categorization using CNN for targeted marketing</p>
+        <div class="flex-wrap gap-sm"><span class="pill">Python</span><span class="pill">TensorFlow</span><span class="pill">CNN</span><span class="pill">Kaggle</span><span class="pill">Keras</span><span class="pill">OpenCV</span><span class="pill">Deep Learning</span><span class="pill">NumPy</span></div>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:flex-start;gap:.7rem;margin-bottom:.5rem;">
+          <span style="font-size:1.5rem;">⚡</span>
+          <h3 style="font-size:.9rem;font-weight:600;">ADXL335 Earthquake Detector <a href="https://github.com/YourGitHubUsername/Earthquake-Detector" target="_blank">🔗</a></h3>
+        </div>
+        <p style="font-size:.82rem;color:var(--muted-fg);margin-bottom:.7rem;">Arduino-based early warning device with real-time seismic monitoring and alert system</p>
+        <div class="flex-wrap gap-sm"><span class="pill">Arduino</span><span class="pill">C++</span><span class="pill">ADXL335</span><span class="pill">IoT</span><span class="pill">Sensor Interfacing</span><span class="pill">Signal Processing</span><span class="pill">Alert System</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="section reveal" id="skills">
+    <div class="section-header"><div class="section-icon">⚡</div><h2>Technical Skills</h2><div class="line"></div></div>
+    <div class="grid-2">
+      <div class="card"><h3 style="font-size:.95rem;font-weight:600;margin-bottom:.7rem;">Programming Languages</h3>
+        <div class="flex-wrap gap-sm"><span class="pill">Python</span><span class="pill">Embedded C</span><span class="pill">C++</span><span class="pill">Verilog</span><span class="pill">VHDL</span><span class="pill">HTML</span><span class="pill">CSS</span><span class="pill">JavaScript</span><span class="pill">SQL</span><span class="pill">MATLAB</span></div>
+      </div>
+      <div class="card"><h3 style="font-size:.95rem;font-weight:600;margin-bottom:.7rem;">AI & Machine Learning</h3>
+        <div class="flex-wrap gap-sm"><span class="pill">TensorFlow</span><span class="pill">TensorFlow Lite</span><span class="pill">PyTorch</span><span class="pill">Keras</span><span class="pill">scikit-learn</span><span class="pill">OpenCV</span><span class="pill">NumPy</span><span class="pill">Pandas</span><span class="pill">Matplotlib</span><span class="pill">Deep Learning</span><span class="pill">CNN</span><span class="pill">Edge AI</span></div>
+      </div>
+      <div class="card"><h3 style="font-size:.95rem;font-weight:600;margin-bottom:.7rem;">Hardware & EDA Tools</h3>
+        <div class="flex-wrap gap-sm"><span class="pill">Vivado</span><span class="pill">Vitis HLS</span><span class="pill">Xilinx</span><span class="pill">Cadence Virtuoso</span><span class="pill">LTspice</span><span class="pill">Arduino</span><span class="pill">ESP32</span><span class="pill">Raspberry Pi</span><span class="pill">MATLAB Simulink</span></div>
+      </div>
+      <div class="card"><h3 style="font-size:.95rem;font-weight:600;margin-bottom:.7rem;">Development & DevOps</h3>
+        <div class="flex-wrap gap-sm"><span class="pill">Git</span><span class="pill">GitHub</span><span class="pill">Linux</span><span class="pill">VS Code</span><span class="pill">Jupyter Notebook</span><span class="pill">Google Colab</span><span class="pill">Docker</span><span class="pill">REST APIs</span></div>
+      </div>
+      <div class="card"><h3 style="font-size:.95rem;font-weight:600;margin-bottom:.7rem;">Embedded & IoT</h3>
+        <div class="flex-wrap gap-sm"><span class="pill">Microcontrollers</span><span class="pill">Sensor Interfacing</span><span class="pill">UART</span><span class="pill">SPI</span><span class="pill">I2C</span><span class="pill">FPGA</span><span class="pill">RTL Design</span><span class="pill">PCB Design</span><span class="pill">Wireless Protocols</span></div>
+      </div>
+      <div class="card"><h3 style="font-size:.95rem;font-weight:600;margin-bottom:.7rem;">Core Subjects</h3>
+        <div class="flex-wrap gap-sm"><span class="pill">VLSI Design</span><span class="pill">Embedded Systems</span><span class="pill">Digital Signal Processing</span><span class="pill">Analog Circuits</span><span class="pill">Communication Systems</span><span class="pill">Control Systems</span><span class="pill">Data Structures</span><span class="pill">Algorithms</span><span class="pill">Machine Learning</span><span class="pill">Computer Networks</span><span class="pill">Database Management</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Achievements -->
+  <section class="section reveal" id="achievements">
+    <div class="section-header"><div class="section-icon">🏆</div><h2>Achievements</h2><div class="line"></div></div>
+    <div class="card" style="margin-bottom:.7rem;"><div class="ach-row"><span class="ach-icon">🥈</span><span class="ach-text">2nd Place – Engineer Premier League (IETE 2024)</span></div></div>
+    <div class="card" style="margin-bottom:.7rem;"><div class="ach-row"><span class="ach-icon">📊</span><span class="ach-text">Top 20% – ICTIEE 2025 Project Submissions</span></div></div>
+    <div class="card"><div class="ach-row"><span class="ach-icon">💻</span><span class="ach-text">5th Place – CodeHer Hackathon (8-hour challenge, Jan 2025)</span></div></div>
+  </section>
+
+  <!-- Leadership -->
+  <section class="section reveal" id="leadership">
+    <div class="section-header"><div class="section-icon">👥</div><h2>Leadership & Responsibility</h2><div class="line"></div></div>
+    <div class="card" style="margin-bottom:.7rem;"><p style="font-weight:500;font-size:.9rem;">IETE Chapter Core (Member) – GITAM (2024 – 2025)</p></div>
+    <div class="card" style="margin-bottom:.7rem;"><p style="font-weight:500;font-size:.9rem;">Women Leader Forum (Member) – GITAM (2023 – 2025)</p></div>
+    <div class="card"><p style="font-weight:500;font-size:.9rem;">Entrepreneurs Club (Coordinator) – GITAM (2023 – 2024)</p></div>
+  </section>
+
+  <!-- Volunteering -->
+  <section class="section reveal" id="volunteering">
+    <div class="section-header"><div class="section-icon">🤝</div><h2>Volunteering</h2><div class="line"></div></div>
+    <div class="card">
+      <div class="flex-wrap"><span class="pill">SHORE Fest 2024 and 2025</span><span class="pill">EDU Youth</span><span class="pill">INAE Conclave</span><span class="pill">Samyukta</span><span class="pill">Studentpreneur – Event Volunteer</span></div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section reveal" id="contact">
+    <div class="section-header"><div class="section-icon">💬</div><h2>Contact Me</h2><div class="line"></div></div>
+    <div class="card">
+      <form action="https://formspree.io/f/xvzbabdn" method="POST" style="max-width:500px;">
+        <div class="form-group"><label>Your Name</label><input type="text" name="name" required placeholder="Enter your name" /></div>
+        <div class="form-group"><label>Your Email</label><input type="email" name="email" required placeholder="Enter your email" /></div>
+        <div class="form-group"><label>Your Message</label><textarea name="message" rows="4" required placeholder="Enter your message"></textarea></div>
+        <input type="hidden" name="_captcha" value="false" />
+        <button type="submit" class="btn-primary">📧 Send Message</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer>
+  <p>Highly motivated engineer with strong problem-solving and research skills. Dedicated to building intelligent systems that impact real-world technology.</p>
+  <div class="foot-div"></div>
+  <p class="mono">© 2025 Potnuru Samita | Last updated September 2025</p>
+</footer>
+
+<!-- Scroll to top -->
+<button class="scroll-top" id="scrollTop" aria-label="Scroll to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ── Typewriter ──
+(function(){
+  const text = "Final-year B.Tech in ECE | Specialization in AI/ML";
+  const el = document.getElementById('typewriter');
+  let i = 0;
+  function type(){ if(i<=text.length){el.textContent=text.slice(0,i);i++;setTimeout(type,45);} }
+  type();
+})();
+
+// ── Theme Toggle ──
+(function(){
+  const btn = document.getElementById('themeToggle');
+  const saved = localStorage.getItem('theme');
+  if(saved==='dark'||(! saved && window.matchMedia('(prefers-color-scheme:dark)').matches)){
+    document.documentElement.classList.add('dark'); btn.textContent='☀️';
+  }
+  btn.addEventListener('click',()=>{
+    document.documentElement.classList.toggle('dark');
+    const dark = document.documentElement.classList.contains('dark');
+    btn.textContent = dark ? '☀️' : '🌙';
+    localStorage.setItem('theme', dark?'dark':'light');
+  });
+})();
+
+// ── Active Nav ──
+(function(){
+  const links = document.querySelectorAll('.nav-link');
+  const ids = Array.from(links).map(l=>l.getAttribute('href').slice(1));
+  function update(){
+    let cur='';
+    ids.forEach(id=>{const el=document.getElementById(id);if(el&&el.offsetTop-120<=window.scrollY)cur=id;});
+    links.forEach(l=>{l.classList.toggle('active',l.getAttribute('href')==='#'+cur);});
+  }
+  window.addEventListener('scroll',update,{passive:true});
+  links.forEach(l=>l.addEventListener('click',e=>{e.preventDefault();document.getElementById(l.getAttribute('href').slice(1))?.scrollIntoView({behavior:'smooth'});}));
+})();
+
+// ── Scroll to top ──
+window.addEventListener('scroll',()=>{document.getElementById('scrollTop').classList.toggle('show',window.scrollY>300);},{passive:true});
+
+// ── Scroll Reveal ──
+(function(){
+  const obs = new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+})();
+
+// ── Card Mouse Tracking ──
+window.addEventListener('mousemove',e=>{
+  document.querySelectorAll('.card').forEach(c=>{
+    const r=c.getBoundingClientRect();
+    c.style.setProperty('--mx',(e.clientX-r.left)+'px');
+    c.style.setProperty('--my',(e.clientY-r.top)+'px');
+  });
+});
+
+// ── Hero Parallax ──
+(function(){
+  const hero = document.getElementById('hero-content');
+  window.addEventListener('scroll',()=>{
+    const y=window.scrollY;
+    hero.style.transform='translateY('+y*0.4+'px)';
+    hero.style.opacity=Math.max(0,1-y/600);
+  },{passive:true});
+})();
+</script>
+</body>
+</html>
